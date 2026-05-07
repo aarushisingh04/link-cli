@@ -39,9 +39,13 @@ export function createAuthCli(
               onComplete={() => {}}
             />,
           );
-          waitUntilExit().then(() =>
-            resolve({ authenticated: true, token_type: 'Bearer' }),
-          );
+          waitUntilExit().then(() => {
+            const auth = storage.getAuth();
+            resolve({
+              authenticated: !!auth,
+              ...(auth ? { token_type: auth.token_type } : {}),
+            });
+          });
         });
       }
 
